@@ -10,6 +10,10 @@
 
 **Mi campus** es una agenda estudiantil de código abierto creada en Ecuador. Funciona sin cuenta y guarda tus datos en el teléfono. Es un proyecto independiente de la Universidad Central del Ecuador y de las demás universidades.
 
+## Rama de desarrollo 0.3
+
+La descarga y la imagen anteriores corresponden a la 0.2. Esta rama prueba colores del sistema, icono adaptativo, avisos con la mascota, una pestaña Campus y un informe de importación de Moodle. En **Ajustes → Probar acceso universitario** se abre una simulación sin autenticación externa. Para comprobar la lectura del calendario ejecuta «node --test tests/calendar.test.cjs» con Node.js 20 o posterior.
+
 ## Prueba la agenda en dos minutos
 
 1. Descarga la [APK de prueba para Android 8 o posterior](https://github.com/eltiopacmanxdd/Mi-campus/releases/tag/v0.2). Comprueba el nombre del archivo y la suma SHA-256 de la publicación. Respeta los avisos de seguridad del teléfono.
@@ -33,7 +37,7 @@ También puedes colaborar con [pruebas sencillas](CONTRIBUTING.md), revisar la [
 
 ## Para desarrollar
 
-- **Vista local** · Ejecuta `python3 preview.py` y abre `Mi-campus-0.2.html`. Los avisos y la consulta del enlace de Moodle requieren Android.
+- **Vista local** · Ejecuta `python3 preview.py` y abre `Mi-campus-0.3.html`. Los avisos y la consulta del enlace de Moodle requieren Android.
 - **Android** · Abre el proyecto con JDK 17, SDK 35 y Gradle 8.10.2. Con Gradle instalado, ejecuta `gradle :app:assembleDebug`. Usa otro dispositivo o identificador para probar compilaciones firmadas con tu propia clave.
 - [Guía completa de uso, privacidad y estructura del código](GUIA.md)
 
