@@ -1,37 +1,40 @@
-# Mi campus · 0.2
+<p align="center"><img src="app/src/main/res/drawable/icon.png" alt="" width="74"></p>
 
-Agenda universitaria para Android con horario semanal, seguimiento de tareas e importación de imágenes y calendarios de Moodle. Es un proyecto estudiantil independiente. La Universidad Central del Ecuador y las otras universidades mencionadas no administran esta aplicación.
+<h1 align="center">Mi campus</h1>
 
-## Primeros pasos
+<p align="center">Tu próxima clase, el aula y las entregas pendientes en una sola pantalla.</p>
 
-- **Sin Android Studio**. Ejecuta `python3 preview.py` desde esta carpeta, abre `Mi-campus-0.2.html` en un navegador actualizado y elige «Explorar un día de ejemplo». No requiere una cuenta.
-- **En Android**. Abre la carpeta raíz en Android Studio con JDK 17, SDK 35 y Gradle 8.10.2. Si Gradle está disponible en el sistema, ejecuta `gradle :app:assembleDebug`. No se incluye el ejecutable de Gradle. La primera compilación puede requerir conexión para descargar dependencias.
-- **Para colaborar**. Sigue las [pruebas con datos ficticios](CONTRIBUTING.md). También puedes contribuir con observaciones de diseño y accesibilidad.
+<p align="center"><strong><a href="https://github.com/eltiopacmanxdd/Mi-campus/releases/download/v0.2/Mi-campus-0.2.apk">Descargar para Android</a></strong> · <a href="https://github.com/eltiopacmanxdd/Mi-campus/releases/tag/v0.2">Versión 0.2</a> · <a href="CONTRIBUTING.md">Cómo colaborar</a></p>
 
-La compilación local utiliza tu propia firma. Para evitar conflictos con una instalación anterior, usa un dispositivo de prueba o configura un identificador de aplicación distinto para desarrollo. No desinstales tu agenda personal para hacer pruebas.
+<p align="center"><img src="docs/mi-campus.png" width="600" alt="Vista de ejemplo de Mi día en tema claro y Tareas en tema oscuro, con una clase de Física y dos entregas pendientes."></p>
 
-## Funciones y límites
+**Mi campus** es una agenda estudiantil de código abierto creada en Ecuador. Funciona sin cuenta y guarda tus datos en el teléfono. Es un proyecto independiente de la Universidad Central del Ecuador y de las demás universidades.
 
-Mi día se abre si ya creaste el perfil. La bienvenida y su ejemplo solo están disponibles antes de guardar el primer perfil. En el ejemplo las clases y tareas son ficticias y los cambios académicos se descartan al salir. El tema y el movimiento son preferencias del dispositivo. En perfiles nuevos la fecha de nacimiento es opcional y solo puede indicarse en el alta. Los perfiles de la versión anterior quedan sin fecha. Esto es un bloqueo de interfaz local, sin verificación de identidad en servidor.
+## Prueba la agenda en dos minutos
 
-Abre Horario para crear clases semanales o importar una foto nítida de frente, una captura o texto/CSV. Formato recomendado por línea
-    Lunes, 08:30, Álgebra, Aula 12
-    Miércoles, 13:30, Física
-El reconocimiento de español funciona sin red y es experimental. En tablas necesita los días en la parte superior y las horas a la izquierda. Comprueba y corrige las filas antes de guardar. También puedes editar cada clase. No incluye PDF ni Excel. La aplicación no conserva la foto del horario al salir de la importación.
+1. Descarga la [APK de prueba para Android 8 o posterior](https://github.com/eltiopacmanxdd/Mi-campus/releases/tag/v0.2). Comprueba el nombre del archivo y la suma SHA-256 de la publicación. Respeta los avisos de seguridad del teléfono.
+2. Al abrirla por primera vez, toca **Explorar un día de ejemplo**. Comprueba la hora y el aula de la próxima clase. Marca una tarea como terminada.
+3. Sal del ejemplo para descartar los cambios de la agenda. Elige **Ir a mi día** para crear tu propio horario. Los datos del perfil son opcionales.
 
-En Tareas > Calendario de Moodle elige un .ics, o en Android pega la URL de exportación HTTPS de Moodle. La consulta es puntual y solo acepta las rutas de exportación calendar/export_execute.php o calendar/export.php sin redirecciones. La URL es privada, evita compartirla. No se guarda. La aplicación no obtiene contraseñas ni verifica qué entregas ya hiciste. Confirma qué eventos son tareas. Reimporta para actualizar. Se compara el UID, se conservan los completados y no se borran automáticamente las entregas ausentes. No interpreta series RRULE ni cancelaciones. Muestra en hora del dispositivo el inicio del evento o el vencimiento DUE, con las 23:59 para eventos de día completo. Verifica siempre los plazos en el curso.
+| Sección | Qué puedes hacer |
+| --- | --- |
+| **Mi día** | Consultar la próxima clase y marcar entregas sin cambiar de pantalla. |
+| **Horario** | Añadir clases a mano o revisar las que se detectan en una imagen, CSV o texto. |
+| **Tareas** | Importar un calendario de Moodle, elegir las entregas y volver a importar sin perder las que completaste. |
+| **Ajustes** | Cambiar el tema, reducir el movimiento y activar avisos de clases o entregas. |
 
-En Ajustes puedes editar el perfil, elegir una imagen con el selector de archivos o tomar una foto de perfil en Android mediante la cámara del sistema (usa la miniatura devuelta por esa app), elegir el tema y reducir el movimiento. Los avisos locales usan alarmas aproximadas. No se programan para una hora que ya pasó. Activa el permiso del sistema y usa Probar aviso. HyperOS puede aplazar la entrega, en particular con ahorro de batería. El HTML de escritorio no programa avisos ni consulta enlaces privados. No se sincronizan datos entre dispositivos.
+**Antes de confiar en una fecha**, revisa la actividad en tu curso. Moodle puede omitir entregas en la exportación. La actualización es manual y puedes añadir lo que falte. La lectura de imágenes es experimental y Android puede retrasar las notificaciones.
 
-## Datos y desarrollo
-Perfil, avatar reducido y agenda se guardan en localStorage. El sistema mantiene la programación de avisos habilitados en preferencias privadas. No hay cuentas remotas ni analítica. Al borrar el almacenamiento de la aplicación también se borran los datos personales. El único acceso de red previsto es el enlace de calendario que pegas y consultas en Android.
+## ¿Te animas a probarla?
 
-## Dónde está el código
+Cuéntanos [qué funcionó y qué cambiarías](https://github.com/eltiopacmanxdd/Mi-campus/issues). Indica el modelo del teléfono, la versión de Android y los pasos que seguiste. Usa datos de ejemplo y evita publicar correos, fotos personales o enlaces privados de Moodle.
 
-- Interfaz, datos y calendario en `app/src/main/assets/index.html`, `campus.css` y `campus.js`.
-- Lector de imágenes en `app/src/main/assets/worker.bin`, código JavaScript en texto plano.
-- Integración con Android en `app/src/main/java/ec/micampus/inicio/MainActivity.java` y `Reminders.java`.
+También puedes colaborar con [pruebas sencillas](CONTRIBUTING.md), revisar la [lista de mejoras](ROADMAP.md) o proponer código. Los archivos de [horario](ejemplos/horario.csv) y [calendario](ejemplos/calendario.ics) contienen datos ficticios.
 
-## Licencias
+## Para desarrollar
 
-La propuesta para el código propio de este paquete es [Apache 2.0](LICENSE). Los componentes de terceros mantienen sus licencias. Consulta [origen de los recursos](THIRD_PARTY.md).
+- **Vista local** · Ejecuta `python3 preview.py` y abre `Mi-campus-0.2.html`. Los avisos y la consulta del enlace de Moodle requieren Android.
+- **Android** · Abre el proyecto con JDK 17, SDK 35 y Gradle 8.10.2. Con Gradle instalado, ejecuta `gradle :app:assembleDebug`. Usa otro dispositivo o identificador para probar compilaciones firmadas con tu propia clave.
+- [Guía completa de uso, privacidad y estructura del código](GUIA.md)
+
+Código del proyecto bajo [Apache 2.0](LICENSE). Consulta las [licencias y sumas de verificación de los componentes de terceros](THIRD_PARTY.md).
