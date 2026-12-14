@@ -26,7 +26,7 @@ public class Reminders extends BroadcastReceiver {
         PendingIntent open=PendingIntent.getActivity(c,0,new Intent(c,MainActivity.class)
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP),FLAGS);
         Notification n=new Notification.Builder(c,CHANNEL)
-            .setSmallIcon(android.R.drawable.ic_popup_reminder)
+            .setSmallIcon(R.drawable.ic_notice)
             .setContentTitle(title).setContentText(description)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
             .setContentIntent(open).setAutoCancel(true).build();

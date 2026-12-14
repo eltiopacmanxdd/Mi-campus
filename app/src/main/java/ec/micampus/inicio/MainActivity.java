@@ -52,8 +52,9 @@ public final class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private void edge(boolean dark, boolean nav){
         Window w=getWindow();
-        int top=Color.parseColor(dark?"#101f20":"#f8faf5");
-        int bottom=nav?Color.parseColor(dark?"#192f2b":"#e9f1eb"):top;
+        CampusColors palette=CampusColors.of(this,dark);
+        int top=palette.background;
+        int bottom=nav?palette.navigation:top;
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{top,top,bottom,bottom}));
         page.setBackgroundColor(top);
         if(Build.VERSION.SDK_INT>=30){
@@ -125,9 +126,14 @@ public final class MainActivity extends Activity {
         try{
             String html=text("index.html")
                 .replace("<link rel=\"stylesheet\" href=\"campus.css\">","<style>"+text("campus.css")+"</style>")
+                .replace("<script src=\"calendar.js\"></script>","<script>"+text("calendar.js")+"</script>")
                 .replace("<script src=\"campus.js\"></script>","<script>"+text("campus.js")+"</script>");
             page.loadDataWithBaseURL(origin,html,"text/html","UTF-8",null);
         }catch(IOException e){throw new IllegalStateException(e);}
+    }
+    @Override protected void onResume(){
+        super.onResume();
+        if(page!=null)js("if(window.systemMode)window.systemMode()");
     }
     @Override public void onConfigurationChanged(Configuration c){
         super.onConfigurationChanged(c);
@@ -183,6 +189,24 @@ public final class MainActivity extends Activity {
             runOnUiThread(()->{
                 try{startActivityForResult(new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE),24);}
                 catch(ActivityNotFoundException|SecurityException ex){js("if(window.profileCamera)window.profileCamera('')");}
+            });
+        }
+        @JavascriptInterface public String palette(boolean dark){
+            return CampusColors.of(MainActivity.this,dark).css;
+        }
+        // No data from the profile or the calendar is appended to an external URL.
+        @JavascriptInterface public void resource(String url){
+            if (!"https://www.uce.edu.ec/web/sib/home".equals(url)
+                && !"https://www.microsoft.com/es-es/education/products/office".equals(url)
+                && !"https://education.github.com/pack".equals(url)) return;
+            runOnUiThread(()->{
+                if(isDestroyed())return;
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url))
+                        .addCategory(Intent.CATEGORY_BROWSABLE));
+                } catch(ActivityNotFoundException | SecurityException e) {
+                    js("if(window.resourceError)window.resourceError()");
+                }
             });
         }
         @JavascriptInterface public boolean isNight(){return night();}
