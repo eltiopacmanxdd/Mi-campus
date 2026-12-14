@@ -9,7 +9,7 @@
   const key = 'micampus.local.v1';
   const device=window.CampusDevice;
   const system=matchMedia('(prefers-color-scheme: dark)');
-  const tabs=['day','schedule','todo','settings'];
+  const tabs=['day','schedule','todo','benefits','settings'];
   let me=blank(),theme='system',reduced=false,avatar='',editPhoto='';
   try{
     const p=JSON.parse(localStorage.getItem(key));
@@ -32,11 +32,29 @@
   function persist(){
     if(!demo&&save(key,JSON.stringify(me)))syncReminders();
   }
+  let appliedColors=[];
+  function updatePalette(dark){
+    const style=document.documentElement.style;
+    for(const name of appliedColors)style.removeProperty(name);
+    appliedColors=[];
+    if(device && typeof device.palette==='function'){
+      try{
+        const palette=JSON.parse(device.palette(dark));
+        for(const [key,value] of Object.entries(palette)){
+          if(!/^[a-zA-Z]+$/.test(key)||!/^#[0-9a-f]{6}$/i.test(value))continue;
+          style.setProperty('--'+key,value);
+          appliedColors.push('--'+key)
+        }
+      }catch{ /* Leave the CSS defaults active on devices without a palette. */ }
+    }
+    $('colorsInfo').hidden=!appliedColors.length;
+    document.querySelector('meta[name=theme-color]').content=style.getPropertyValue('--page')||(dark?'#101f20':'#f8faf5');
+  }
   function paint(){
     const dark=theme==='dark'||(theme==='system'&&(device?device.isNight():system.matches));
     document.documentElement.classList.toggle('dark',dark);
     document.documentElement.classList.toggle('reduce',reduced);
-    document.querySelector('meta[name=theme-color]').content=dark?'#101f20':'#f8faf5';
+    updatePalette(dark);
     $('reduce').checked=reduced;
     document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
     if(device)device.appearance(dark,tabs.includes(screen));
@@ -59,7 +77,7 @@
       if(photoURL)URL.revokeObjectURL(photoURL);photoURL='';
       $('schedulePhoto').removeAttribute('src');$('lines').value='';
     }
-    if(screen==='moodle'&&next!=='moodle'){$('url').value='';requestId++}
+    if(screen==='moodle'&&next!=='moodle'){$('url').value='';requestId++;events=[];$('parsedTasks').replaceChildren()}
     if(next==='welcome' && me.ready)next='day';
     screen=next;
     const main=tabs.includes(next);
@@ -69,6 +87,9 @@
     document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab===next)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     $('return').hidden=main||next==='welcome';
     $('demoNotice').hidden=!main||!demo;
+    $('demoNotice').textContent=trial?'Acceso simulado · Salir':'Modo de ejemplo · Salir';
+    $('tryLogin').hidden=demo;
+    $('libraryUCE').hidden=!!data.uni&&data.uni!=='UCE';
     $('feedback').hidden=true;
     $('avatar').hidden=!main||next==='settings';
     if(main){portrait('avatar',demo?'':avatar,data.name);render()}
@@ -76,10 +97,26 @@
     document.title='Mi campus · '+$(next).querySelector('h1').textContent;
     window.scrollTo(0,0);
   }
-  function exitDemo(){demo=false;data=me;show('welcome')}
+  let trial=false;
+  function exitDemo(){
+    const destination=trial?'settings':'welcome';
+    trial=false;demo=false;data=me;show(destination)
+  }
+  $('tryLogin').onclick=()=>{
+    $('trialName').checked=true;$('trialUni').checked=true;show('access')
+  };
+  $('cancelAccess').onclick=()=>show('settings');
+  $('tryAccess').onclick=()=>{
+    trial=true;exampleDay($('trialName').checked?'Lucía':'',$('trialUni').checked?'UCE':'');
+  };
+  for(const a of document.querySelectorAll('.resource')){
+    if(device)a.onclick=e=>{e.preventDefault();device.resource(a.href)};
+  }
+  window.resourceError=()=>flash('No hay un navegador disponible para abrir este recurso.');
   function back(){
     if(screen==='editor'||screen==='profile')show(previous);
     else if(screen==='moodle')show('todo');
+    else if(screen==='access')show('settings');
     else if(screen==='upload')show('schedule');
     else if(screen==='day'&&demo)exitDemo();
     else if(tabs.includes(screen)&&screen!=='day')show('day');
@@ -170,15 +207,16 @@
     else if(save('campus.avatar',editPhoto))avatar=editPhoto;
     data.ready=true;persist();show(first?'day':'settings');
   };
-  $('example').onclick=()=>{
+  $('example').onclick=()=>exampleDay('Alex','UCE');
+  function exampleDay(name,uni){
     demo=true;
-    data={name:'Alex',uni:'UCE',classes:[
+    data={name,uni,classes:[
       {name:'Física',day:1,time:'08:00',room:'Aula 204'},
       {name:'Álgebra',day:1,time:'10:30',room:'Aula 108'}],
       tasks:[{name:'Subir el informe de cinemática',date:'2026-12-14',time:'11:00',done:false},
       {name:'Preparar la exposición de Pedagogía',date:'2026-12-15',time:'13:00',done:false}]};
     show('day');
-  };
+  }
   function nextClass(c,ref){
     const d=new Date(ref);
     const [h,m]=c.time.split(':').map(Number);
@@ -218,10 +256,11 @@
   }
   function render(){
     if(screen==='settings'){settings();return}
+    if(screen==='benefits')return;
     const d=now();
     $('date').textContent=(data.uni && data.uni!=='Otra'?data.uni+' · ':'')+d.toLocaleDateString('es-EC',{...short,weekday:'long'});
     $('hello').textContent=data.name?'Hola, '+data.name:'Mi día';
-    $('useMine').hidden=!demo;
+    $('useMine').hidden=!demo||trial;
     const sorted=data.classes.map(item=>({item,at:nextClass(item,d)})).sort((a,b)=>a.at-b.at);
     if(sorted.length){
       const {item,at}=sorted[0],mins=Math.max(0,Math.ceil((at-d)/60000));
@@ -438,56 +477,15 @@
     data.classes.push(...fresh);persist();show('schedule');flash('Clases añadidas · '+fresh.length)
   };
   let events=[];
-  function parseStamp(field){
-    const m=field.value.trim().match(/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z)?)?$/i);
-    if(!m)return null;
-    const [y,mo,d,h,min,sec]=[+m[1],+m[2],+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0)];
-    const wall=Date.UTC(y,mo-1,d,h,min,sec);
-    if(mo<1||mo>12||d<1||new Date(wall).getUTCDate()!==d||h>23||min>59||sec>59)return null;
-    if(!m[4])return new Date(y,mo-1,d,23,59);
-    if(m[7])return new Date(wall);
-    const tz=field.params.match(/TZID="?([^";]+)/i);
-    if(!tz)return new Date(y,mo-1,d,h,min,sec);
-    try{
-      const dtf=new Intl.DateTimeFormat('en-GB',{timeZone:tz[1],hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
-      let t=wall;
-      for(let i=0;i<2;i++){
-        const q={};for(const part of dtf.formatToParts(t))q[part.type]=Number(part.value);
-        t+=wall-Date.UTC(q.year,q.month-1,q.day,q.hour%24,q.minute,q.second);
-      }
-      return new Date(t);
-    }catch{return null}
-  }
-  function fromICS(text){
-    if(!/BEGIN:VCALENDAR/i.test(text)||!(/END:VCALENDAR/i.test(text)))throw Error('invalid');
-    const blocks=text.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').split(/BEGIN:V(?:EVENT|TODO)\s*\n/i).slice(1);
-    const entries=new Map();let skipped=0,unchanged=0;
-    for(const block of blocks){
-      const props={};
-      for(const line of block.split('\n')){
-        if(/^(?:BEGIN:|END:)/i.test(line))break;
-        const p=line.indexOf(':');if(p<0)continue;
-        const params=line.slice(0,p);
-        props[params.split(';')[0].toUpperCase()]={value:line.slice(p+1),params}
-      }
-      const stamp=props.DUE||props.DTSTART;
-      const name=(props.SUMMARY?.value||'').replace(/\\n/gi,' ').replace(/\\([\\;,])/g,'$1').trim().slice(0,80);
-      const dt=stamp&&parseStamp(stamp);
-      if(!name||!dt||props.STATUS?.value==='CANCELLED'||props.RRULE){skipped++;continue}
-      const date=iso(dt),time=pad(dt.getHours())+':'+pad(dt.getMinutes());
-      const uid=(props.UID?.value||name+date+time).slice(0,450)+'|'+(props['RECURRENCE-ID']?.value||'');
-      const old=data.tasks.find(x=>x.uid===uid);
-      if(old&&old.name===name&&old.date===date&&old.time===time){unchanged++;continue}
-      entries.set(uid,{name,date,time,uid,done:!!old?.done});
-    }
-    return {changes:Array.from(entries.values()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),skipped,unchanged}
-  }
   function reviewICS(text){
     $('calReview').hidden=true;
     try{
-      const parsed=fromICS(text);
+      const parsed=window.readCampusCalendar(text,data.tasks);
       events=parsed.changes;
-      $('calendarStatus').textContent=events.length+' eventos nuevos o actualizados · '+parsed.unchanged+' sin cambios · '+parsed.skipped+' omitidos. Selecciona las entregas. Se usa el inicio del evento en hora local y las 23:59 para eventos de día completo.';
+      const reasons=[[parsed.recurring,'con repetición'],[parsed.cancelled,'cancelados'],[parsed.invalid,'sin datos válidos'],[parsed.duplicates,'duplicados']].filter(([n])=>n).map(([n,t])=>n+' '+t);
+      const counts=parsed.total+' en el archivo · '+events.length+' para revisar · '+parsed.unchanged+' sin cambios.';
+      const omitted=reasons.length?' Se omitieron '+reasons.join(', ')+'. Las tareas existentes se conservan.':'';
+      $('calendarStatus').textContent=counts+omitted+(events.length?' Selecciona las entregas. Se usa el vencimiento o, si falta, el inicio en hora local. Los días completos se guardan a las 23:59.':' Comprueba las fechas en el aula si falta alguna actividad.');
       if(!events.length)return;
       pick($('parsedTasks'),events,x=>[x.name,(data.tasks.some(t=>t.uid===x.uid)?'Actualizar · ':'')+x.date+' · '+x.time]);
       $('calReview').hidden=false;$('calendarStatus').scrollIntoView({block:'start'});
