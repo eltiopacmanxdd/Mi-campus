@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8faf5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src blob:; img-src data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Mi campus · Bienvenida</title>
+<link rel="stylesheet" href="campus.css">
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.1a9.2 9.2 0 0 1-11-11A9.2 9.2 0 1 0 20.8 14.1Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
+<symbol id="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="var(--brand)"/><circle cx="20" cy="11" r="4" fill="#ffcc65"/><path d="M7 14q8 0 12 6v11Q14 26 7 26Zm26 0q-8 0-12 6v11q5-5 12-5Z" fill="#f7fff1"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></symbol><symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h1m5 0h1m-7 3h1"/></symbol><symbol id="done" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="m8 13 3 3 5-6M9 3h6v3H9Z"/></symbol><symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol><symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 5-6 4 5"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 1 1 14 0q0 5 2 7H3q2-2 2-7m4 10q3 3 6 0"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol></svg>
+<main>
+<header>
+<button class="round" id="return" aria-label="Volver" hidden><svg><use href="#back"/></svg></button>
+<div class="identity"><svg aria-hidden="true"><use href="#logo"/></svg>Mi campus</div>
+<button class="round avatar" id="avatar" aria-label="Abrir ajustes de perfil" hidden></button>
+</header>
+<div id="warning" role="alert" hidden>El almacenamiento está desactivado. Los cambios solo durarán esta sesión.</div>
+<button id="demoNotice" class="notice" hidden>Modo de ejemplo · Salir</button><section class="screen" id="welcome" hidden>
+<div class="scene">
+<svg viewBox="0 0 370 314" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una pequeña mascota con birrete lee un libro frente al campus y las montañas de los Andes">
+<defs>
+<linearGradient id="sky" x2=".12" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--haze)"/></linearGradient>
+<linearGradient id="body" x1=".25" y1=".08" x2=".7" y2="1"><stop stop-color="#ffe590"/><stop offset=".65" stop-color="#ffc458"/><stop offset="1" stop-color="#efa03f"/></linearGradient>
+<linearGradient id="lawn" x1=".1" x2=".55" y1="0" y2="1"><stop stop-color="#a6da87"/><stop offset="1" stop-color="#69b595"/></linearGradient>
+<linearGradient id="cap" x1=".1" y1="0" x2="1" y2="1"><stop stop-color="#385567"/><stop offset="1" stop-color="#172c44"/></linearGradient>
+<clipPath id="park"><path d="M23 181C17 135 48 73 100 57C135 46 153 14 203 16C261 16 269 59 308 84C355 113 361 174 339 212C315 258 245 288 177 284C99 282 27 255 23 181Z"/></clipPath>
+<g id="tree"><path d="M0 0Q-18-1-14-16C-10-28-11-46 0-50C10-46 10-26 15-14Q18-1 0 0" fill="#197267"/><path d="M0 7v-46m0 25-8-10m8 2 6-7" stroke="#13514f" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g id="win"><path d="M0 0h6v12H0zm10 0h6v12h-6zm10 0h6v12h-6z" fill="#316377"/></g>
+<path id="spark" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9"/>
+</defs>
+<g clip-path="url(#park)">
+<rect width="370" height="300" fill="url(#sky)"/>
+<circle cx="256" cy="73" r="28" fill="var(--orb)"/>
+<circle cx="270" cy="61" r="32" fill="var(--sky)" class="nightonly"/>
+<g fill="#fff" opacity=".81">
+<path d="M39 107Q40 95 57 96Q63 81 76 87Q86 76 99 98Q112 97 117 107Z"/>
+<path d="M269 112Q273 102 284 104Q295 85 311 101Q325 97 331 112Z"/>
+</g>
+<path d="m10 153 43-23 20 2 41-22 35 8 38-21 24 6 27-9 19 13 28 7 26 16 26-3 30 38v74H10Z" fill="#7cb6b8"/>
+<path d="M110 155 171 118 195 98 210 95 225 84 236 87 245 98 255 102 276 122 308 139 327 170Z" fill="#548f9a"/>
+<path d="M225 84 236 87 245 98 255 102 276 122 233 110 217 100 221 96Z" fill="#407785"/>
+<path d="M172 117 195 98 210 95 225 84 236 87 245 98 255 102 265 113 241 104 234 106 224 100 216 109 214 103 194 109 198 104Z" fill="#fff9e4"/>
+<path d="M12 130Q68 108 134 142Q176 160 224 143Q283 120 333 143L373 233H0Z" fill="#428d80"/>
+<path d="M15 143Q113 125 194 171Q279 124 361 148V243H15" fill="#76b897"/>
+<g fill="#fff2d6"><path d="M24 207v-41h15v-8h14v9h10v-15h15v14h21v41Z"/><path d="M263 193v-34h16v-8h21v11h12v-9h12v13h20v30Z"/></g>
+<path d="M233 169h93v49h-93Z" fill="#f3d095"/>
+<path d="M229 163h102v7H229z" fill="#bd624a"/>
+<use href="#win" x="276" y="176"/><use href="#win" x="276" y="194"/>
+<path d="M234 142h44v78h-44Z" fill="#fff4d8"/><path d="M268 142h10v78h-10Z" fill="#f3dbac"/>
+<path d="M228 142l28-17 28 17v4h-56Z" fill="#ca6247"/>
+<circle cx="255" cy="158" r="8" fill="#287268"/><circle cx="255" cy="158" r="6" fill="#fff6d8"/><path d="M255 154v5l3 1" fill="none" stroke="#254651" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M245 214v-34a10 10 0 0 1 20 0v34" fill="#2c5560"/>
+<path d="M36 171h103v53H36Z" fill="#ffe8bc"/><path d="M33 166h106v7H33Z" fill="#bd654e"/><use href="#win" x="76" y="179"/><use href="#win" x="76" y="197"/>
+<use href="#tree" transform="translate(49 201) scale(1.3)"/><use href="#tree" transform="translate(70 207) scale(.85)"/>
+<use href="#tree" transform="translate(311 204) scale(1.35)"/><use href="#tree" transform="translate(332 218) scale(.98)"/>
+<path d="M0 212Q64 186 138 218Q224 227 282 208Q327 196 370 207V298H0Z" fill="url(#lawn)"/>
+<path d="M370 215Q263 209 238 241L223 289H153L188 211Q307 193 370 215" fill="#dce8a0" opacity=".82"/>
+<path d="M20 225Q18 203 36 203Q40 189 52 195Q62 184 74 199Q93 193 97 216L82 234ZM283 231Q281 210 295 211Q297 201 309 203Q318 193 337 207L341 223Z" fill="#277e62"/>
+<path d="M0 234Q47 205 114 228T238 237Q321 207 370 224V300H0Z" fill="url(#lawn)"/>
+<path d="M15 239Q61 227 97 262Q183 293 329 229L328 297H24Z" fill="#5ab18e"/>
+</g>
+<g fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-width="1.7">
+<path d="M53 69C74 41 103 70 84 79C69 83 77 58 117 41" stroke-dasharray="3 5"/>
+<path d="M290 125q5-5 10-1 1-6 8-7M134 81q5-3 9 1 2-5 7-5"/>
+</g>
+<path d="m102 35 49-13-24 36-4-16Z" fill="#f16c49"/><path d="m123 42 28-20-32 17Z" fill="#ffe5bd"/><path d="m123 42 4 16-10-11Z" fill="#b84338"/>
+<use href="#spark" x="187" y="46" fill="var(--accent)"/><use href="#spark" x="322" y="76" fill="#f4ae3a"/><use href="#spark" x="30" y="121" fill="#f4ae3a"/>
+<ellipse cx="179" cy="280" rx="113" ry="14" fill="#176a56" opacity=".16"/>
+<g id="buddy" transform="rotate(-4 175 201)">
+<ellipse cx="135" cy="269" rx="27" ry="15" fill="#27394c"/><ellipse cx="224" cy="270" rx="26" ry="15" fill="#27394c"/>
+<path d="M99 210C103 170 109 124 173 123C235 122 249 163 256 207C268 261 232 271 179 271C121 274 87 259 99 210Z" fill="url(#body)"/>
+<path d="M111 179Q116 156 131 151" fill="none" stroke="#fff2af" stroke-width="5" stroke-linecap="round"/>
+<g transform="rotate(-5 174 120)">
+<path d="M116 118v32q53-21 114 6v-38Z" fill="#1c3248"/>
+<path d="M84 114 167 84q6-2 12 1l84 36-89 26Z" fill="url(#cap)"/>
+<path d="m84 114 90 33 89-26v5l-89 26-90-33Z" fill="#152f3d"/>
+<path d="m173 116-70 5v44" stroke="#ffbb46" fill="none" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="173" cy="116" rx="8" ry="4" fill="#ffc454"/><circle cx="103" cy="165" r="4" fill="#e89737"/>
+<path d="M103 167q-7 5-7 18l13 1q0-14-6-19" fill="#e88141"/>
+</g>
+<g fill="#203041"><ellipse cx="147" cy="185" rx="6" ry="10"/><ellipse cx="207" cy="185" rx="6" ry="10"/></g>
+<g fill="#fff"><circle cx="149" cy="181" r="2"/><circle cx="209" cy="181" r="2"/></g>
+<path d="M168 193q8 11 18 0" stroke="#623b32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g fill="#f28559" opacity=".8"><ellipse cx="129" cy="198" rx="11" ry="5"/><ellipse cx="226" cy="198" rx="11" ry="5"/></g>
+<g transform="rotate(8 175 243)">
+<path d="M104 211Q138 203 176 224Q210 202 249 212l-10 50-62 16-66-13Z" fill="#fffbe5"/>
+<path d="M105 216Q141 210 176 226Q211 210 248 219" fill="none" stroke="#eacda6" stroke-width="2"/>
+<path d="M101 218Q135 212 176 229Q210 212 252 220L242 273Q213 267 176 284Q141 268 112 273Z" fill="#115955"/>
+<path d="M176 229Q210 212 252 220L242 273Q213 267 176 284Z" fill="#078579"/>
+<path d="M173 229h7v54h-7Z" fill="#124743"/>
+<path d="M209 220v24l6-6 5 4 1-24Z" fill="#ff855c"/>
+<use href="#spark" transform="translate(142 242) scale(.94)" fill="#ffdd87"/>
+<path d="M110 222q-18-1-18 18t19 16q11-2 10-21-1-11-11-13Zm137 1q20-1 17 17t-18 16q-11-1-10-21 1-10 11-12Z" fill="url(#body)"/>
+</g>
+</g>
+<g fill="#11664f"><path d="M89 268q-24-43-43-24 5 20 43 24"/><path d="M88 268q-21-44-10-52 19 8 10 52M269 264q32-44 46-28-8 26-46 28"/><path d="M269 265q-2-37 14-47 14 13-14 47"/></g>
+<path d="M276 264q34 3 36-8-11-10-36 8M83 268q-24 12-35 1 1-13 35-1" fill="#43aa80"/>
+<circle cx="296" cy="225" r="5" fill="#fe8a57"/><circle cx="58" cy="226" r="4" fill="#ffcc5b"/>
+</svg>
+</div>
+<div class="greeting">
+<h1>Tu día en la U<span>.</span></h1>
+<p>Organiza tus clases y tareas en un solo lugar, incluso sin conexión.</p>
+</div>
+<div class="actions">
+<button id="start" class="primary">Empezar <svg><use href="#arrow"/></svg></button>
+<button id="example" class="secondary">Explorar un día de ejemplo</button>
+</div>
+<p class="privacy"><svg><use href="#lock"/></svg>Sin cuenta · Datos en este dispositivo</p>
+</section>
+<section class="screen" id="profile" hidden>
+<div class="copy"><p class="eyebrow">Mi espacio</p><h1 id="profileTitle">Tu perfil</h1><p id="profileIntro">Todo es opcional. Puedes empezar sin una cuenta.</p></div>
+<div class="photoArea"><div id="photo" class="avatar"></div><div><button id="choosePic" class="add"><svg aria-hidden="true"><use href="#pic"/></svg>Elegir foto</button><button type="button" id="camera" hidden>Tomar foto</button><button type="button" id="removePic">Quitar foto</button></div></div>
+<input type="file" accept="image/*" hidden id="photoInput">
+<form id="personal">
+<label>Nombre o alias <small>Opcional</small><input id="nickname" maxlength="32" autocomplete="off" placeholder="¿Cómo te llamamos?"></label>
+<label>Universidad <small>Opcional</small><select id="campus"><option value="">Elegir más adelante</option><option value="UCE">Universidad Central del Ecuador</option><option value="ESPE">Universidad de las Fuerzas Armadas ESPE</option><option value="UPS">Universidad Politécnica Salesiana</option><option value="USFQ">Universidad San Francisco de Quito</option><option value="UDLA">Universidad de Las Américas</option><option value="Otra">Otra universidad</option></select></label>
+
+<label id="birthWrap">Fecha de nacimiento <small>Opcional</small><input type="date" id="birth" min="1900-01-01"><small id="birthHelp">Solo se puede indicar al crear el perfil. Una vez guardada no podrás cambiarla.</small></label>
+<button type="submit" class="primary" id="saveProfile">Ir a mi día <svg aria-hidden="true"><use href="#arrow"/></svg></button></form></section>
+<section class="screen" id="day" hidden>
+<p id="date" class="eyebrow"></p><h1 id="hello">Mi día</h1>
+<button class="feature" id="nextClass">
+<span id="when" class="eyebrow"></span><span id="subject"></span><span id="at"></span>
+<svg viewBox="80 77 195 215" class="pal" aria-hidden="true"><defs><linearGradient id="mbody" x1=".25" y1=".08" x2=".7" y2="1"><stop stop-color="#ffe590"/><stop offset=".65" stop-color="#ffc458"/><stop offset="1" stop-color="#efa03f"/></linearGradient><linearGradient id="mcap" x1=".1" y1="0" x2="1" y2="1"><stop stop-color="#385567"/><stop offset="1" stop-color="#172c44"/></linearGradient></defs><g id="miniBuddy" transform="rotate(-4 175 201)">
+<ellipse cx="135" cy="269" rx="27" ry="15" fill="#27394c"/><ellipse cx="224" cy="270" rx="26" ry="15" fill="#27394c"/>
+<path d="M99 210C103 170 109 124 173 123C235 122 249 163 256 207C268 261 232 271 179 271C121 274 87 259 99 210Z" fill="url(#mbody)"/>
+<path d="M111 179Q116 156 131 151" fill="none" stroke="#fff2af" stroke-width="5" stroke-linecap="round"/>
+<g transform="rotate(-5 174 120)">
+<path d="M116 118v32q53-21 114 6v-38Z" fill="#1c3248"/>
+<path d="M84 114 167 84q6-2 12 1l84 36-89 26Z" fill="url(#mcap)"/>
+<path d="m84 114 90 33 89-26v5l-89 26-90-33Z" fill="#152f3d"/>
+<path d="m173 116-70 5v44" stroke="#ffbb46" fill="none" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="173" cy="116" rx="8" ry="4" fill="#ffc454"/><circle cx="103" cy="165" r="4" fill="#e89737"/>
+<path d="M103 167q-7 5-7 18l13 1q0-14-6-19" fill="#e88141"/>
+</g>
+<g fill="#203041"><ellipse cx="147" cy="185" rx="6" ry="10"/><ellipse cx="207" cy="185" rx="6" ry="10"/></g>
+<g fill="#fff"><circle cx="149" cy="181" r="2"/><circle cx="209" cy="181" r="2"/></g>
+<path d="M168 193q8 11 18 0" stroke="#623b32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g fill="#f28559" opacity=".8"><ellipse cx="129" cy="198" rx="11" ry="5"/><ellipse cx="226" cy="198" rx="11" ry="5"/></g>
+<g transform="rotate(8 175 243)">
+<path d="M104 211Q138 203 176 224Q210 202 249 212l-10 50-62 16-66-13Z" fill="#fffbe5"/>
+<path d="M105 216Q141 210 176 226Q211 210 248 219" fill="none" stroke="#eacda6" stroke-width="2"/>
+<path d="M101 218Q135 212 176 229Q210 212 252 220L242 273Q213 267 176 284Q141 268 112 273Z" fill="#115955"/>
+<path d="M176 229Q210 212 252 220L242 273Q213 267 176 284Z" fill="#078579"/>
+<path d="M173 229h7v54h-7Z" fill="#124743"/>
+<path d="M209 220v24l6-6 5 4 1-24Z" fill="#ff855c"/>
+<use href="#spark" transform="translate(142 242) scale(.94)" fill="#ffdd87"/>
+<path d="M110 222q-18-1-18 18t19 16q11-2 10-21-1-11-11-13Zm137 1q20-1 17 17t-18 16q-11-1-10-21 1-10 11-12Z" fill="url(#mbody)"/>
+</g>
+</g>
+</svg>
+</button>
+<div class="between"><h2>Hoy</h2><button class="add" id="classPlus"><svg aria-hidden="true"><use href="#plus"/></svg>Clase</button></div>
+<div id="classes" class="list"></div>
+<div class="between"><h2>Pendientes</h2><button class="add" id="taskPlus"><svg aria-hidden="true"><use href="#plus"/></svg>Tarea</button></div>
+<div id="tasks" class="list"></div>
+<button class="flat" id="moreTasks">Ver todas las tareas <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<button class="primary" id="useMine" hidden>Crear mi espacio</button></section>
+<section class="screen" id="schedule" hidden>
+<div class="between"><h1>Horario</h1><button id="addClass" class="add"><svg aria-hidden="true"><use href="#plus"/></svg>Clase</button></div>
+<button id="importSchedule" class="cardLink"><svg aria-hidden="true"><use href="#pic"/></svg><span>Importar horario<small>Foto, captura, CSV o texto</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div id="week"></div></section>
+<section class="screen" id="todo" hidden>
+<div class="between"><h1>Tareas</h1><button id="addTask" class="add"><svg aria-hidden="true"><use href="#plus"/></svg>Tarea</button></div>
+<button id="openCal" class="cardLink"><svg aria-hidden="true"><use href="#cal"/></svg><span>Calendario de Moodle<small id="lastSync">Importar fechas de entrega</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<h2 id="todoTitle">Pendientes</h2><div class="list" id="allTasks"></div>
+<h2>Completadas</h2><div class="list" id="completed"></div>
+</section>
+<section class="screen" id="settings" hidden>
+<h1>Ajustes</h1>
+<button class="cardLink" id="editProfile"><span class="avatar" id="accountPhoto"></span><span><strong id="accountName"></strong><small id="accountUni"></small></span><svg aria-hidden="true"><use href="#edit"/></svg></button>
+<h2>Apariencia</h2><div class="panel">
+<div class="themes"><button data-theme="system"><svg aria-hidden="true"><use href="#tune"/></svg>Sistema</button><button data-theme="light"><svg aria-hidden="true"><use href="#sun"/></svg>Claro</button><button data-theme="dark"><svg aria-hidden="true"><use href="#moon"/></svg>Oscuro</button></div>
+<label class="option">Reducir animaciones<input type="checkbox" class="switch" id="reduce"></label></div>
+<h2>Notificaciones</h2><div class="panel">
+<label class="option"><span>Avisos de clases<small>15 minutos antes</small></span><input class="switch" type="checkbox" id="classRem"></label>
+<label class="option"><span>Entregas pendientes<small>Una hora antes</small></span><input class="switch" type="checkbox" id="taskRem"></label>
+<p class="tip" id="permission"></p><button class="secondary" id="notTest"><svg aria-hidden="true"><use href="#bell"/></svg>Probar aviso</button><button class="flat" id="notSettings">Permisos de Android</button></div>
+<p class="status"><svg aria-hidden="true"><use href="#lock"/></svg>Mi campus 0.2 · Datos en este dispositivo</p>
+</section>
+<section class="screen" id="upload" hidden>
+<h1>Importar horario</h1>
+<p class="lead">Usa una imagen nítida o un archivo CSV o TXT. El reconocimiento se realiza en tu dispositivo.</p>
+<input hidden id="scheduleFile" type="file" accept="image/*,.csv,.txt,text/csv,text/plain">
+<button class="secondary" id="pickSchedule"><svg aria-hidden="true"><use href="#pic"/></svg>Elegir foto o archivo</button>
+<img id="schedulePhoto" hidden alt="Horario que vas a revisar">
+<p id="ocrStatus" class="tip" role="status"></p>
+<label>Una clase por línea<textarea id="lines" rows="5" placeholder="Lunes, 08:00, Física, Aula 204&#10;Martes, 10:30, Álgebra"></textarea></label>
+<p class="tip">Día, hora de inicio, materia y aula opcional. Revisa el texto extraído. Si falta una clase, puedes escribirla aquí.</p>
+<button class="primary" id="readLines">Revisar clases <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div id="classPreview" hidden><h2>Clases detectadas</h2><p id="classReport" class="tip"></p><div id="parsedClasses" class="list"></div><button class="primary" id="saveClasses">Añadir al horario</button></div>
+</section>
+<section class="screen" id="moodle" hidden>
+<h1>Calendario de Moodle</h1>
+<p class="lead">En el calendario de tu aula virtual, elige «Exportar calendario» y selecciona los eventos y el período. Puedes descargar el archivo o copiar el enlace privado.</p>
+<input hidden type="file" id="calendarFile" accept=".ics,text/calendar,application/octet-stream">
+<button class="secondary" id="pickCalendar"><svg aria-hidden="true"><use href="#down"/></svg>Abrir archivo .ics</button>
+<div class="panel" id="urlBox">
+<label>Enlace privado de Moodle<input id="url" type="password" autocomplete="off" spellcheck="false" placeholder="https://…/calendar/export_execute.php?…"></label>
+<p class="tip">Solo para Android. El enlace se usa una vez y no se guarda. Vuelve a importarlo para actualizar tus fechas.</p>
+<button class="primary" id="getEvents">Consultar calendario</button></div>
+<p id="calendarStatus" role="status" class="tip"></p><div id="calReview" hidden><div id="parsedTasks" class="list"></div>
+<button class="primary" id="saveEvents">Guardar selección</button></div>
+<div class="info"><svg aria-hidden="true"><use href="#cal"/></svg><p>Solo aparecen los eventos del calendario exportado. Comprueba las entregas en cada curso. Puedes añadir tareas a mano sin perderlas al actualizar.</p></div>
+</section>
+<section class="screen" id="editor" hidden>
+<div class="copy"><p id="recordTag" class="eyebrow"></p><h1 id="editTitle"></h1></div>
+<form id="record">
+<label><span id="itemLabel">Materia</span><input id="itemName" maxlength="80" required pattern=".*\S.*" autocomplete="off"></label>
+<label id="weekdayField">Día de la semana<select id="weekday"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select></label>
+<label id="dateField">Fecha de entrega<input id="due" type="date" min="2000-01-01" max="2100-12-31"></label>
+<label><span id="timeLabel">Hora de inicio</span><input id="hour" type="time" required></label>
+<label id="roomField">Aula <small>Opcional</small><input id="room" maxlength="45" placeholder="Ej. Laboratorio 2" autocomplete="off"></label>
+<button class="primary" type="submit">Guardar <svg><use href="#check"/></svg></button>
+<button type="button" class="remove" id="remove" hidden>Eliminar</button>
+</form>
+</section>
+
+<nav hidden id="tabs" aria-label="Secciones"><button data-tab="day"><span><svg aria-hidden="true"><use href="#house"/></svg></span>Mi día</button><button data-tab="schedule"><span><svg aria-hidden="true"><use href="#cal"/></svg></span>Horario</button><button data-tab="todo"><span><svg aria-hidden="true"><use href="#done"/></svg></span>Tareas</button><button data-tab="settings"><span><svg aria-hidden="true"><use href="#tune"/></svg></span>Ajustes</button></nav>
+<div id="feedback" role="status" hidden></div></main>
+<script src="campus.js"></script></body></html>

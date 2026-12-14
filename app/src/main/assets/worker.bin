@@ -1,0 +1,16 @@
+self.onmessage=async({data})=>{
+  try {
+    const engine=await TesseractCore({wasmBinary:data.wasm});
+    engine.FS.writeFile('spa.traineddata',data.model);
+    engine.FS.writeFile('/input',data.png);
+    const api=new engine.TessBaseAPI();
+    engine.FS.writeFile('/local.cfg','user_defined_dpi 200');
+    if(api.Init(null,'spa',1,'/local.cfg')!==0)throw Error('model');
+    api.SetPageSegMode(6);
+    if(api.SetImageFile(1,0))throw Error('image');
+    api.SetSourceResolution(200);
+    api.Recognize(null);
+    postMessage({text:api.GetUTF8Text(),tsv:api.GetTSVText(0)});
+    api.End();
+  }catch(e){postMessage({fail:String(e)})}
+};
