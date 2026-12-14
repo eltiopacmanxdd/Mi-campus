@@ -1,0 +1,39 @@
+# Android Studio, Gradle y archivos generados
+.gradle/
+.idea/
+**/build/
+*.iml
+local.properties
+*.apk
+*.aab
+*.apks
+*.idsig
+*.dex
+*.hprof
+Mi-campus-*.html
+__pycache__/
+.DS_Store
+
+# Firma, credenciales y configuraciones privadas
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.secret
+key.properties
+keystore.properties
+signing.properties
+.env
+.env.*
+google-services.json
+client_secret*.json
+credentials*.json
+
+# Datos personales de prueba
+*.ics
+*.csv
+!ejemplos/*.ics
+!ejemplos/*.csv
+capturas-privadas/
